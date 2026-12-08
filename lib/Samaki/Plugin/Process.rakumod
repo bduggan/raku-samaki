@@ -76,7 +76,7 @@ method do-react-loop($proc, :$cell, :$out, :$input, :$timeout) {
     whenever $proc.stdout.lines {
       $.output-stream.send: $_ if $.stream-output;
       $out.put($_) if $out;
-      sleep 0.01;
+      sleep 0.01 if $.stream-output;
     }
     whenever $proc.stderr.lines { self.warn: "$_"; @!stderr-lines.push: $_; sleep 0.01;}
     whenever $proc.start(:$cwd,:$env) { info "proc is done"; self.do-done($_); done; }
